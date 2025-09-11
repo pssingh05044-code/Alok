@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Crop Advisory — Modern</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">🌾</div>
+        <div>
+          <div class="brand-title">Smart Crop Advisory</div>
+          <div class="brand-sub">Prototype • Multilingual • Voice • Weather</div>
+        </div>
+      </div>
+      <nav class="nav-links" id="topNav">
+        <a href="#chatbot">Chatbot</a>
+        <a href="#weather">Weather</a>
+        <a href="#mandi">Mandi</a>
+        <a href="#soil">Soil</a>
+        <a href="#pest">Pest</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Chatbot -->
+    <section id="chatbot" class="section card">
+      <div class="card-header">
+        <h3>Advisory Chatbot</h3>
+        <div class="controls">
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+          </select>
+          <button id="micBtn" class="icon-btn" title="Voice input">🎤</button>
+          <button id="speakBtn" class="icon-btn" title="Read response">🔈</button>
+        </div>
+      </div>
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Ask about crops, disease, fertilizer, weather…" />
+        <button id="sendBtn" class="btn-primary">Send</button>
+      </div>
+    </section>
+
+    <!-- Weather -->
+    <section id="weather" class="section card">
+      <div class="card-header">
+        <h3>Weather & Alerts</h3>
+        <button id="refreshWx" class="pill">↻</button>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <input id="locationInput" placeholder="Village / City (optional)" />
+          <button id="useGPS" class="btn-ghost">📍 Use GPS</button>
+        </div>
+        <div id="wx" class="muted mt8">No data yet. Click “Use GPS” or enter a place.</div>
+        <ul id="alerts" class="mt8"></ul>
+      </div>
+    </section>
+
+    <!-- Mandi -->
+    <section id="mandi" class="section card">
+      <div class="card-header">
+        <h3>Mandi Prices</h3>
+        <button id="refreshMandi" class="pill">↻</button>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <select id="cropSelect"></select>
+          <select id="stateSelect"></select>
+        </div>
+        <table class="table mt8">
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Market</th>
+              <th>Min</th>
+              <th>Max</th>
+              <th>Modal</th>
+            </tr>
+          </thead>
+          <tbody id="mandiBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Soil -->
+    <section id="soil" class="section card">
+      <div class="card-header">
+        <h3>Soil & Recommendation</h3>
+      </div>
+      <div class="card-body">
+        <div class="row wrap">
+          <select id="soilType">
+            <option value="loam">Loam</option>
+            <option value="clay">Clay</option>
+            <option value="sandy">Sandy</option>
+            <option value="silty">Silty</option>
+            <option value="peaty">Peaty</option>
+            <option value="chalky">Chalky</option>
+          </select>
+          <input id="soilPH" type="number" step="0.1" placeholder="pH (e.g., 6.5)" />
+          <input id="soilN" type="number" placeholder="N (kg/ha)" />
+          <input id="soilP" type="number" placeholder="P (kg/ha)" />
+          <input id="soilK" type="number" placeholder="K (kg/ha)" />
+          <button id="recommendBtn" class="btn-primary">Recommend</button>
+        </div>
+        <div id="recommendation" class="muted mt8">Fill the soil info to get crop & fertilizer suggestions.</div>
+      </div>
+    </section>
+
+    <!-- Pest -->
+    <section id="pest" class="section card">
+      <div class="card-header">
+        <h3>Pest / Disease Check</h3>
+      </div>
+      <div class="card-body">
+        <input id="imgInput" type="file" accept="image/*" />
+        <img id="imgPreview" class="img-preview hidden" alt="preview" />
+        <div class="row mt8">
+          <button id="detectBtn" class="btn-primary">Analyze Image</button>
+          <span id="detectStatus" class="muted ml8"></span>
+        </div>
+        <div id="detectResult" class="mt8"></div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section card">
+      <div class="card-header">
+        <h3>Crop Roadmap</h3>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <select id="cropSelectRoadmap">
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice</option>
+            <option value="maize">Maize</option>
+          </select>
+          <input id="startDate" type="date" />
+          <button id="generateBtn" class="btn-primary">Generate</button>
+        </div>
+        <div id="roadmap" class="mt12"></div>
+      </div>
+    </section>
+
+    <footer class="footer">Prototype showing UX and integration points. Real data requires APIs/keys.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
