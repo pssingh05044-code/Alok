@@ -9,7 +9,7 @@
 - 💬 Ask me about **[Python, Web Dev, AI, etc.]**  
 - 👯 I’m looking to collaborate on **Open Source Projects**  
 - ⚡ Fun fact: **[ I debug with coffee ☕]**  
-- 📫 Reach me at: **[alokkumaesingh9506@gmail.com]**
+- 📫 Reach me at: **[alokkumarsingh9506@gmail.com]**
 
 ---
 
